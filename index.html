@@ -177,8 +177,6 @@ html { transition: background 0.2s; }
     .hero-name em.glitching, .hero-name em::after { animation: none; }
   }
   .hero-tagline { font-size: 1.05rem; color: var(--muted); font-weight: 300; max-width: 500px; margin-bottom: 0.75rem; line-height: 1.8; }
-  .hero-seeking { font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.7; color: var(--muted); max-width: 540px; margin-bottom: 0.9rem; padding-left: 0.85rem; border-left: 2px solid var(--accent); }
-  .hero-seeking strong { color: var(--text); font-weight: 500; }
   .hero-location { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; color: var(--muted-dim); margin-bottom: 2.75rem; display: flex; align-items: center; gap: 0.4rem; }
   .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
   .btn-primary { background: var(--accent); color: var(--on-accent); padding: 0.7rem 1.6rem; border-radius: 2px; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.02em; transition: opacity 0.2s, transform 0.2s; }
@@ -194,19 +192,6 @@ html { transition: background 0.2s; }
   }
   .btn-cv:hover { background: var(--accent-light); }
   .btn-cv svg { width: 13px; height: 13px; flex-shrink: 0; }
-
-  /* AWARDS - equal-width stat blocks instead of uneven pills */
-  .awards-strip {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0;
-    margin-top: 3.5rem; padding-top: 2.25rem; border-top: 1px solid var(--subtle);
-  }
-  .award-stat {
-    padding: 0 1.5rem; border-left: 1px solid var(--subtle);
-    display: flex; flex-direction: column; gap: 0.4rem;
-  }
-  .award-stat:first-child { padding-left: 0; border-left: none; }
-  .award-stat strong { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.15rem; color: var(--text); line-height: 1.25; }
-  .award-stat span { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.02em; color: var(--muted-dim); line-height: 1.5; }
 
   /* ─── ABOUT ──────────────────────────────────────────── */
   .about-grid { display: block; }
@@ -398,9 +383,6 @@ html { transition: background 0.2s; }
     .nav-links li { border-bottom: 1px solid var(--subtle); }
     .nav-links li:last-child { border-bottom: none; }
     .nav-links a { display: block; padding: 0.85rem 0; }
-    .awards-strip { grid-template-columns: 1fr; gap: 1.25rem; }
-    .award-stat { border-left: none; border-top: 1px solid var(--subtle); padding: 1.1rem 0 0; }
-    .award-stat:first-child { border-top: none; padding-top: 0; }
   }
   /* ═══════════════ SCRIBBLE / WHITEBOARD SECTION ═══════════════ */
  
@@ -500,7 +482,7 @@ html { transition: background 0.2s; }
 
   /* monospace for the "data" layer: tags, dates, badges, meta */
   .tag, .tag-sm, .tag-tech, .tag-lang, .tag-interest, .project-badge, .edu-badge, .cert-badge, .project-cat,
-  .exp-meta, .cert-date, .cert-issuer, .cert-verify, .filter-btn, .filter-count, .award-stat span,
+  .exp-meta, .cert-date, .cert-issuer, .cert-verify, .filter-btn, .filter-count,
   .skills-block-label, .hero-eyebrow, .hero-location, footer { font-family: var(--mono); }
   .tag { font-size: 0.72rem; letter-spacing: 0; }
   .tag-sm { font-size: 0.66rem; letter-spacing: 0; }
@@ -512,7 +494,6 @@ html { transition: background 0.2s; }
   .cert-date { font-size: 0.72rem; }
   .cert-issuer, .skills-block-label { font-size: 0.62rem; letter-spacing: 0.08em; }
   .cert-verify { font-size: 0.68rem; }
-  .award-stat span { font-size: 0.62rem; letter-spacing: 0; }
   .hero-location { font-size: 0.74rem; }
   footer { font-size: 0.7rem; }
   .project-badge::before, .edu-badge::before { content: '['; opacity: 0.6; margin-right: 0.15em; }
@@ -531,8 +512,32 @@ html { transition: background 0.2s; }
   .hero-location { display: block; max-width: 670px; margin: 0 auto 2rem; text-align: center; line-height: 1.7; }
   .hero-location svg { display: inline-block; vertical-align: -0.12em; margin-right: 0.28rem; }
   .hero-actions { justify-content: center; }
-  .about-seeking { max-width: none; margin: 0 0 1.8rem; }
-  #sobre-mi .awards-strip { margin: 1.4rem 0 2rem; }
+  /* internship availability card */
+  .open-to-work {
+    --tone: var(--accent-text);
+    margin: 2rem 0 0; padding: 1.15rem 1.35rem 1.2rem;
+    background: color-mix(in srgb, var(--tone) 8%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
+    border-radius: 2px; box-shadow: inset 3px 0 0 var(--tone);
+  }
+  .otw-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.35rem 1rem; margin-bottom: 0.75rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .otw-status { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--tone); font-weight: 500; }
+  .otw-date { color: var(--muted); }
+  .otw-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 55%, transparent); animation: otw-pulse 2.2s ease-out infinite; }
+  @keyframes otw-pulse { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .otw-title { font-family: 'DM Serif Display', serif; font-size: 1.3rem; line-height: 1.3; color: var(--text); margin-bottom: 0.4rem; }
+  .otw-title strong { font-weight: 400; font-style: italic; color: var(--tone); }
+  .otw-text { font-size: 0.92rem; line-height: 1.75; color: var(--muted); margin-bottom: 0.85rem; }
+  .otw-link { font-family: var(--mono); font-size: 0.74rem; color: var(--tone); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--tone) 40%, transparent); padding-bottom: 1px; transition: border-color 0.2s; }
+  .otw-link:hover { border-bottom-color: var(--tone); }
+  @media (prefers-reduced-motion: reduce) { .otw-dot { animation: none; } }
+  /* hero availability pill */
+  .hero-pill { --tone: var(--accent-text); display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 auto 1.25rem; padding: 0.38rem 0.95rem; border-radius: 999px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--tone); text-decoration: none; background: color-mix(in srgb, var(--tone) 10%, transparent); border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent); transition: background 0.2s, border-color 0.2s; }
+  .hero-pill:hover { background: color-mix(in srgb, var(--tone) 18%, transparent); border-color: var(--tone); }
+  @media (max-width: 620px) { .hero-pill { font-size: 0.66rem; padding: 0.35rem 0.8rem; } }
+  /* education honours */
+  .edu-honours { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.7rem; }
+  .edu-honours .edu-badge { margin-bottom: 0; }
   #inicio canvas { opacity: 0.55; }
   section[id] { scroll-margin-top: 70px; }
   @media (max-width: 620px) {
@@ -544,8 +549,6 @@ html { transition: background 0.2s; }
     .hero-location { font-size: 0.7rem; margin-bottom: 1.8rem; }
     .hero-actions { gap: 0.65rem; }
     .hero-actions a { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; }
-    #sobre-mi .awards-strip { grid-template-columns: 1fr; gap: 1rem; }
-    #sobre-mi .award-stat { border-left: 0; padding-left: 0; }
   }
   @media (max-width: 360px) {
     .hero-content { padding-left: 1rem; padding-right: 1rem; }
@@ -615,6 +618,7 @@ html { transition: background 0.2s; }
     <p class="hero-tagline">
       Master's student passionate about cybersecurity and telecommunications
     </p>
+    <a href="#sobre-mi" class="hero-pill"><span class="otw-dot" aria-hidden="true"></span>Open to internships · May 2027</a>
     <p class="hero-location">
       <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" style="opacity:0.5"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
       Currently in Madrid, Spain · From Valencia, Spain · Erasmus in Ljubljana, Slovenia
@@ -682,7 +686,6 @@ html { transition: background 0.2s; }
     <h2 class="section-title"></h2>
     <div class="about-grid">
       <div class="about-text">
-        <p class="hero-seeking about-seeking">Looking for a <strong>cybersecurity internship from January 2027</strong>. Especially interested in offensive security and secure network communications: protocols, TLS and vulnerability research.</p>
         <p>Hi! I'm <strong>Paula</strong>, an <strong>MSc in Cybersecurity student</strong> currently based in <strong>Madrid</strong>. I hold a degree from the <strong>Universitat Politècnica de València (UPV)</strong>, where I studied at the <strong>School of Telecommunications Engineering</strong>. During my <strong>Erasmus+</strong> exchange at the <strong>University of Ljubljana</strong>, I took cybersecurity-focused courses within its Computer and Information Science programme, broadening my academic and international experience.</p>
 
         <p>I'm particularly interested in understanding how complex systems work and how to protect them, from networks and operating systems to secure software and critical infrastructure.</p>
@@ -691,17 +694,16 @@ html { transition: background 0.2s; }
         
       </div>
     </div>
-    <!-- Academic highlights appear after scrolling, not on the landing screen. -->
-    <div class="awards-strip">
-      <div class="award-stat">
-        <strong>Best Academic Record</strong>
-        <span>AWARD · POLYTECHNIC UNIV. OF VALENCIA</span>
+    <!-- Internship availability -->
+    <aside class="open-to-work" aria-label="Internship availability">
+      <div class="otw-head">
+        <span class="otw-status"><span class="otw-dot" aria-hidden="true"></span>Open to internships</span>
+        <span class="otw-date">starting May 2027</span>
       </div>
-      <div class="award-stat">
-        <strong>ARA Mention</strong>
-        <span>HIGH ACADEMIC PERFORMANCE</span>
-      </div>
-    </div>
+      <p class="otw-title">Looking for a <strong>cybersecurity internship</strong></p>
+      <p class="otw-text">Especially interested in offensive security, cryptography and cryptology, and secure network communications: protocols, TLS and vulnerability research.</p>
+      <a href="#contacto" class="otw-link">Get in touch <span aria-hidden="true">→</span></a>
+    </aside>
     <!-- Skills (full width, one row per category) -->
     <div class="skills-cols">
       <div class="tone-green">
@@ -1158,14 +1160,14 @@ html { transition: background 0.2s; }
   <p class="label" data-cmd="tail -f activities.log">Beyond projects</p>
   <h2 class="section-title">Activities &amp; Events</h2>
   <div class="projects-grid">
-    <div class="project-card tone-cyan">
+    <div class="project-card tone-slate">
       <div class="project-body">
         <p class="project-cat">Cybersecurity conference</p>
-        <span class="project-badge status-accepted">Accepted</span>
+        <span class="project-badge status-attendee">Attendee</span>
         <h3 class="project-title">XX Jornadas STIC 2026</h3>
-        <p class="project-desc">November 2026 · Madrid, Spain · CCN</p>
-        <p class="project-desc">Registration confirmed for one of Spain's leading cybersecurity and cyber defence events, organised by the National Cryptologic Centre (CCN). The programme covers the ENS, AI security, critical infrastructure, industrial cybersecurity and cyber resilience.</p>
-        <div class="tag-row-sm"><span class="tag-sm">ENS</span><span class="tag-sm">Critical Infrastructure</span><span class="tag-sm">Cyber Resilience</span></div>
+        <p class="project-desc">24–27 November 2026 · Madrid, Spain · CCN</p>
+        <p class="project-desc">Attended one of Spain's leading cybersecurity and cyber defence events, organised by the National Cryptologic Centre (CCN). Followed talks on cryptography and cryptanalysis, offensive security and pentesting, artificial intelligence, cyberintelligence and communications.</p>
+        <div class="tag-row-sm"><span class="tag-sm">Cryptography &amp; Cryptanalysis</span><span class="tag-sm">Offensive Security &amp; Pentesting</span><span class="tag-sm">AI &amp; Cyberintelligence</span><span class="tag-sm">Secure Communications</span></div>
       </div>
     </div>
     <a class="project-card tone-slate activity-card-link" href="https://lnkd.in/p/ecMhpWRW" target="_blank" rel="noopener noreferrer" aria-label="Open XIV Congreso CiberTodos LinkedIn post">
@@ -1240,11 +1242,14 @@ html { transition: background 0.2s; }
       <div>
         <p class="edu-degree">BSc in Digital and Multimedia Technology</p>
         <p class="edu-uni">Polytechnic University of Valencia (ETSIT-UPV)</p>
+        <div class="edu-honours">
+          <span class="edu-badge">Best Academic Record Award</span>
+          <span class="edu-badge">Mención ARA · High Academic Performance</span>
+        </div>
         <ul class="edu-bullets">
           <li>Focus on programming, networks, security, and audiovisual technologies.</li>
           <li>Former member of PoliWood, TomaUno, and ACM UPV Chapter.</li>
           <li>Volunteered as an Erasmus mentor, supporting international students during their integration.</li>
-          <li>ARA Mention (High Academic Performance) / Mención ARA (Alto Rendimiento Académico)</li>
           <li>Awarded for achieving the highest GPA in the graduating class.</li>
           <li>Achieved Highest Honours in over 35% of all program credits/coursework.</li>
         </ul>
@@ -1773,7 +1778,7 @@ html { transition: background 0.2s; }
 
   const C = {
     help: () => 'Commands:\n  <span class="t-acc">whoami</span>      who is behind this site\n  <span class="t-acc">ls</span>          list sections\n  <span class="t-acc">cd</span> &lt;dir&gt;     jump to a section\n  <span class="t-acc">projects</span>    things I\'ve built\n  <span class="t-acc">skills</span>      what I work with\n  <span class="t-acc">contact</span>     how to reach me\n  <span class="t-acc">cv</span>          download my CV\n  <span class="t-acc">theme</span>       toggle light / dark\n  <span class="t-acc">nmap</span> paula  scan the host\n  <span class="t-acc">clear</span>, <span class="t-acc">exit</span>',
-    whoami: () => 'Paula Otero Paños\nMaster\'s student in cybersecurity, with a background in Computer Science & Telecommunications.\nInterested in offensive security, secure network communications and sustainable computing.',
+    whoami: () => 'Paula Otero Paños\nMaster\'s student in cybersecurity, with a background in Computer Science & Telecommunications.\nInterested in offensive security, cryptography, secure network communications and sustainable computing.',
     ls: () => DIRS.map(d => '<span class="t-acc">' + d + '/</span>').join('  '),
     pwd: () => '/home/paula/portfolio',
     cd: a => { const d = (a || 'inicio').replace(/\/$/, '').replace(/^~?\/?/, '') || 'inicio'; return go(d) ? '' : 'cd: ' + esc(a) + ': no such directory'; },
